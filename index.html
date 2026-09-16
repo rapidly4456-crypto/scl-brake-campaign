@@ -40,6 +40,35 @@
   .period.upd{margin-left:8px;background:rgba(255,255,255,.08);font-weight:500;opacity:.92}
   @media(max-width:560px){.period.upd{margin-left:0;margin-top:8px}}
   .scope{margin-top:10px;font-size:13px;opacity:.9;max-width:660px}
+
+  /* Timeline (campaign period → invoice deadline) */
+  .tl{margin:18px 0 4px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+    border-radius:16px;padding:16px 26px 14px;backdrop-filter:blur(4px)}
+  .tl-legend{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font-size:12.5px;
+    font-weight:600;opacity:.95;margin-bottom:14px}
+  .tl-legend span{display:inline-flex;align-items:center;gap:7px}
+  .tl-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .tl-dot.on{background:#ffd166} .tl-dot.inv{background:#e9eef4}
+  .tl-track{position:relative;height:6px;margin:26px 46px 64px}
+  .tl-line{position:absolute;top:0;height:6px;border-radius:999px}
+  .tl-line.solid{left:0;width:58%;background:linear-gradient(90deg,#ffd166,#ffb347)}
+  .tl-line.dash{left:58%;right:0;background-image:repeating-linear-gradient(90deg,
+    rgba(255,255,255,.55) 0 9px,transparent 9px 17px)}
+  .tl-pt{position:absolute;top:50%;transform:translate(-50%,-50%);z-index:2}
+  .tl-pt i{display:block;width:16px;height:16px;border-radius:50%;background:#ffd166;
+    border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.28)}
+  .tl-pt.inv i{background:#fff;border-color:#e9eef4}
+  .tl-pt b{position:absolute;top:24px;left:50%;transform:translateX(-50%);white-space:nowrap;
+    font-size:12px;font-weight:700;opacity:.92}
+  .tl-pt em{position:absolute;top:40px;left:50%;transform:translateX(-50%);white-space:nowrap;
+    font-style:normal;font-size:13px;font-weight:800;letter-spacing:-.01em}
+  .tl-pt.inv em{color:#ffd166}
+  @media(max-width:640px){
+    .tl{padding:14px 16px 12px}
+    .tl-track{margin:22px 40px 58px}
+    .tl-pt b{font-size:11px} .tl-pt em{font-size:12px}
+    .tl-pt.mid b,.tl-pt.mid em{display:none}
+  }
   .top-actions{position:absolute;top:0;right:18px;z-index:2;display:flex;gap:10px;align-items:center}
   .top-btn{cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:700;color:#fff;
     background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:9px 16px;
@@ -167,8 +196,22 @@
     <div class="eyebrow">Brake &amp; Maintenance Care Campaign</div>
     <h1>브레이크 &amp; 정비 케어 캠페인</h1>
     <span class="period">📅 캠페인 기간 · 2026.06.08(월) ~ 09.30(수)</span>
-    <span class="period upd">🕒 최종 업데이트일 : 2026-06-08</span>
+    <span class="period upd">🕒 최종 업데이트일 : 2026-09-16</span>
     <div class="scope">대상: MY21 (2020.10–2021.09, 일부 2020.07–09 포함) · MY21 한정 일회성 캠페인 (MY22~MY24 확대 해석 주의)</div>
+
+    <div class="tl">
+      <div class="tl-legend">
+        <span><i class="tl-dot on"></i>캠페인 기간 (06.08~09.30)</span>
+        <span><i class="tl-dot inv"></i>인보이스 완료 기한</span>
+      </div>
+      <div class="tl-track">
+        <div class="tl-line solid"></div>
+        <div class="tl-line dash"></div>
+        <div class="tl-pt" style="left:0%"><i></i><b>06.08(월)</b><em>캠페인 시작</em></div>
+        <div class="tl-pt mid" style="left:58%"><i></i><b>09.30(수)</b><em>캠페인 종료</em></div>
+        <div class="tl-pt inv" style="left:100%"><i></i><b>10.16(금)</b><em>인보이스 완료일</em></div>
+      </div>
+    </div>
   </div>
 </header>
 
